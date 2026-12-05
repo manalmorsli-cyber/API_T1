@@ -23,9 +23,9 @@ def init_db():
             cur.execute("SELECT COUNT(*) AS count FROM tasks")
             if cur.fetchone()["count"] == 0:
                 seed_tasks = [
-                    ("Containerize FastAPI application with Docker", True),
-                    ("Connect API to PostgreSQL via psycopg", True),
-                    ("Verify volume persistence across restarts", False),
+                    ("Buy a bag", True),
+                    ("Go to the gym", True),
+                    ("Eat a cake", False),
                 ]
                 cur.executemany(
                     "INSERT INTO tasks (title, done) VALUES (%s, %s)",
